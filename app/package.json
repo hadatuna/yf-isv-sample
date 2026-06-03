@@ -1,0 +1,16 @@
+{
+  "name": "yf-isv-sample-app",
+  "version": "1.0.0",
+  "description": "Yellowfin 埋め込みサンプル（外部サイト相当の Express アプリ）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-session": "^1.18.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

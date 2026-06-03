@@ -1,0 +1,109 @@
+* { box-sizing: border-box; }
+/* hidden 属性は常に最優先で非表示にする（.login-screen 等の display 指定に勝たせる） */
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  color: #1f2933;
+  background: #f4f6f8;
+}
+header {
+  background: #1b2733;
+  color: #fff;
+  padding: 18px 24px;
+  position: relative;
+}
+header h1 { margin: 0 0 4px; font-size: 20px; }
+header .sub { margin: 0; font-size: 13px; color: #9fb3c8; }
+.header-right {
+  position: absolute; top: 16px; right: 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+.badge {
+  padding: 5px 12px; border-radius: 14px; font-size: 12px; font-weight: 600;
+}
+.badge-wait { background: #52606d; color: #cbd2d9; }
+.badge-ok   { background: #2f9e44; color: #fff; }
+.badge-err  { background: #e03131; color: #fff; }
+
+.user-area { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #cbd2d9; }
+.link-btn {
+  background: none; border: 1px solid #52606d; color: #cbd2d9;
+  padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 12px;
+}
+.link-btn:hover { background: #2d3a47; }
+
+/* ログイン画面 */
+.login-screen {
+  display: flex; justify-content: center; align-items: flex-start;
+  padding: 60px 20px; min-height: 70vh;
+}
+.login-card {
+  background: #fff; border: 1px solid #e4e7eb; border-radius: 10px;
+  padding: 28px 32px; width: 100%; max-width: 380px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.06);
+}
+.login-card h2 { margin: 0 0 6px; font-size: 18px; }
+.login-note { font-size: 13px; color: #52606d; line-height: 1.6; margin: 0 0 18px; }
+.login-card label { display: block; font-size: 13px; color: #3e4c59; margin-bottom: 12px; }
+.login-card input {
+  display: block; width: 100%; margin-top: 5px; padding: 9px 10px;
+  border: 1px solid #cbd2d9; border-radius: 6px; font-size: 14px;
+}
+.login-card button.primary { width: 100%; margin-top: 6px; padding: 11px; }
+.login-error { color: #b91c1c; font-size: 13px; margin-top: 10px; min-height: 18px; }
+.login-hint { font-size: 12px; color: #7b8794; margin: 14px 0 0; }
+.login-hint code { background: #f0f2f5; padding: 1px 6px; border-radius: 4px; }
+
+.tabs {
+  display: flex; gap: 2px; background: #fff;
+  border-bottom: 1px solid #e4e7eb; padding: 0 16px; flex-wrap: wrap;
+}
+.tab {
+  background: none; border: none; padding: 14px 16px; cursor: pointer;
+  font-size: 14px; color: #52606d; border-bottom: 3px solid transparent;
+}
+.tab:hover { color: #1f2933; }
+.tab.active { color: #1c64f2; border-bottom-color: #1c64f2; font-weight: 600; }
+
+main { padding: 24px; max-width: 1100px; margin: 0 auto; }
+.panel { display: none; }
+.panel.active { display: block; }
+.panel h2 { font-size: 17px; margin-top: 0; }
+.panel p { font-size: 14px; line-height: 1.6; color: #3e4c59; }
+
+.controls { display: flex; gap: 10px; margin: 12px 0; flex-wrap: wrap; }
+select {
+  padding: 8px 10px; border: 1px solid #cbd2d9; border-radius: 6px;
+  font-size: 14px; min-width: 280px; background: #fff;
+}
+button.primary {
+  background: #1c64f2; color: #fff; border: none; border-radius: 6px;
+  padding: 9px 18px; font-size: 14px; cursor: pointer;
+}
+button.primary:hover { background: #1751c9; }
+
+.out {
+  background: #1b2733; color: #d9e2ec; padding: 14px; border-radius: 8px;
+  font-size: 13px; white-space: pre-wrap; word-break: break-all; line-height: 1.5;
+}
+.embed-container {
+  margin-top: 12px; min-height: 480px; background: #fff;
+  border: 1px solid #e4e7eb; border-radius: 8px; padding: 4px;
+}
+.embed-container.story { padding: 20px; min-height: 300px; }
+.loading { padding: 40px; text-align: center; color: #7b8794; }
+.err-box { padding: 16px; color: #b91c1c; background: #fef2f2; border-radius: 6px; }
+.info-box { padding: 16px; color: #1e429f; background: #ebf2ff; border-radius: 6px; }
+
+.signal-card {
+  border: 1px solid #e4e7eb; border-left: 4px solid #f59f00;
+  border-radius: 6px; padding: 12px 16px; margin-bottom: 10px; background: #fff;
+}
+.signal-card h4 { margin: 0 0 4px; font-size: 15px; }
+.signal-card .signal-date { font-size: 12px; color: #7b8794; margin-bottom: 6px; }
+.signal-card p { margin: 0; font-size: 14px; }
+.signal-card .signal-value { font-size: 18px; font-weight: 700; color: #2f9e44; }
+
+.embed-container.story { padding: 0; }
+.story-frame { width: 100%; height: 70vh; border: 0; display: block; }

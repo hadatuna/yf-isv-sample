@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yellowfin 埋め込みサンプル (ISV Sample)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Yellowfin 埋め込みサンプル</h1>
+    <p class="sub">外部サイトに Yellowfin を組み込むデモ — REST API による SSO / JavaScript API v3 / REST 埋め込み</p>
+    <div class="header-right">
+      <div id="sso-status" class="badge badge-wait">SSO: 未接続</div>
+      <div id="user-area" class="user-area" hidden>
+        <span id="user-name"></span>
+        <button id="btn-logout" class="link-btn">ログアウト</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ログイン画面（ホストアプリ自身の認証）。未ログイン時のみ表示 -->
+  <section id="login-screen" class="login-screen" hidden>
+    <form id="login-form" class="login-card">
+      <h2>サンプルアプリにログイン</h2>
+      <p class="login-note">これは外部サイト（ホストアプリ）自身のログインです。<br>
+        成功すると、このユーザーが Yellowfin ユーザーにマッピングされ、裏側で SSO されます。</p>
+      <label>ユーザー名<input id="login-username" type="text" autocomplete="username" value="alice"></label>
+      <label>パスワード<input id="login-password" type="password" autocomplete="current-password" value="alice123"></label>
+      <button type="submit" class="primary">ログイン</button>
+      <div id="login-error" class="login-error"></div>
+      <p class="login-hint">デモ用アカウント: <code>alice / alice123</code> ・ <code>bob / bob123</code></p>
+    </form>
+  </section>
+
+  <!-- ログイン後に表示する本体 -->
+  <div id="app-body" hidden>
+  <nav class="tabs">
+    <button class="tab active" data-tab="sso">① SSO (REST)</button>
+    <button class="tab" data-tab="dashboard">② ダッシュボード (JS API)</button>
+    <button class="tab" data-tab="report">③ レポート (JS API)</button>
+    <button class="tab" data-tab="story">④ ストーリー (REST)</button>
+    <button class="tab" data-tab="signal">⑤ シグナル (REST)</button>
+  </nav>
+
+  <main>
+    <!-- ① SSO -->
+    <section class="panel active" id="panel-sso">
+      <h2>① REST API による SSO</h2>
+      <p>このアプリにログイン済みのユーザーを Yellowfin ユーザーにマッピングし、サーバ側で
+         REST API（管理者で認証 → ログイントークン発行）を実行します。
+         <strong>あなたのパスワードも管理者資格情報も Yellowfin / ブラウザには渡していません。</strong></p>
+      <button id="btn-sso" class="primary">SSO トークンを取得</button>
+      <pre id="sso-out" class="out">（ここに結果が表示されます）</pre>
+    </section>
+
+    <!-- ② ダッシュボード -->
+    <section class="panel" id="panel-dashboard">
+      <h2>② JavaScript API v3 によるダッシュボード埋め込み</h2>
+      <div class="controls">
+        <select id="dashboard-select"><option value="">読み込み中...</option></select>
+        <button id="btn-dashboard" class="primary">埋め込む</button>
+      </div>
+      <div id="dashboard-container" class="embed-container"></div>
+    </section>
+
+    <!-- ③ レポート -->
+    <section class="panel" id="panel-report">
+      <h2>③ JavaScript API v3 によるレポート埋め込み</h2>
+      <div class="controls">
+        <select id="report-select"><option value="">読み込み中...</option></select>
+        <button id="btn-report" class="primary">埋め込む</button>
+      </div>
+      <div id="report-container" class="embed-container"></div>
+    </section>
+
+    <!-- ④ ストーリー -->
+    <section class="panel" id="panel-story">
+      <h2>④ REST API によるストーリー埋め込み</h2>
+      <p>ストーリー本文を REST API で取得し、このページ内に描画します。</p>
+      <div class="controls">
+        <select id="story-select"><option value="">読み込み中...</option></select>
+        <button id="btn-story" class="primary">表示</button>
+      </div>
+      <div id="story-container" class="embed-container story"></div>
+    </section>
+
+    <!-- ⑤ シグナル -->
+    <section class="panel" id="panel-signal">
+      <h2>⑤ REST API によるシグナル埋め込み</h2>
+      <p>Yellowfin が自動検知したシグナル（データの変化・外れ値など）を REST API で取得して一覧表示します。</p>
+      <button id="btn-signal" class="primary">シグナルを取得</button>
+      <div id="signal-container" class="embed-container"></div>
+    </section>
+  </main>
+  </div><!-- /#app-body -->
+
+  <!-- JS API v3 のスクリプトは app.js が公開設定取得後に動的に読み込む -->
+  <script src="app.js"></script>
+</body>
+</html>
