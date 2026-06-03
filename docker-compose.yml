@@ -1,0 +1,57 @@
+services:
+  # ----------------------------------------------------------------------------
+  # Yellowfin 本体（All-In-One: アプリ + リポジトリDB を1コンテナに同梱）
+  #   - ライセンスは起動後に Web UI から投入する（環境変数では渡せない）
+  #   - このイメージはデータを永続化しない。停止すると内容は失われる（デモ用途）
+  #   - バージョンは 9.17 に固定（api-v4.2 で検証済み）。:latest は各環境の古い
+  #     キャッシュが使われ得るため固定タグにしている。.env の YF_IMAGE_TAG で上書き可。
+  # ----------------------------------------------------------------------------
+  yellowfin:
+    image: yellowfinbi/yellowfin-all-in-one:${YF_IMAGE_TAG:-9.17}
+    container_name: yf-isv-yellowfin
+    ports:
+      - "${YF_HOST_PORT:-8080}:8080"
+    environment:
+      # Yellowfin アプリに割り当てるメモリ(MB)。未指定だとRAMの約25%。
+      APP_MEMORY: "${YF_APP_MEMORY:-4096}"
+    volumes:
+      # ライセンス投入を補助するために license/ をコンテナ内へマウント（任意）。
+      # 実際の適用は Web UI（管理 > ライセンス管理）から行う。
+      - ./license:/license:ro
+    healthcheck:
+      # ログイン画面が応答するまでを healthy とみなす（初回は数分かかる）
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/logon.i4 >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 40
+      start_period: 180s
+
+  # ----------------------------------------------------------------------------
+  # 埋め込みサンプルアプリ（外部サイト相当）。Node.js + Express。
+  #   - サーバ側で REST API による SSO を行い、ブラウザに管理者資格情報を渡さない
+  #   - ブラウザは JS API v3 でダッシュボード/レポートを埋め込む
+  # ----------------------------------------------------------------------------
+  app:
+    build: ./app
+    container_name: yf-isv-app
+    ports:
+      - "${APP_HOST_PORT:-3000}:3000"
+    volumes:
+      # ライセンス投入(REST)時にコンテナ内 Node が読み取るためマウント（読み取り専用）
+      - ./license:/license:ro
+    environment:
+      PORT: "3000"
+      # バックエンド(コンテナ間)から見た Yellowfin の URL
+      YF_INTERNAL_URL: "${YF_INTERNAL_URL:-http://yellowfin:8080}"
+      # ブラウザ(ホスト)から見た Yellowfin の URL（JS API スクリプトの読込元）
+      YF_PUBLIC_URL: "${YF_PUBLIC_URL:-http://localhost:8080}"
+      # SSO に使う Yellowfin 管理者の資格情報（サーバ側のみで使用）
+      YF_ADMIN_USER: "${YF_ADMIN_USER:-admin@yellowfin.com.au}"
+      YF_ADMIN_PASSWORD: "${YF_ADMIN_PASSWORD:-test}"
+      # デモユーザー(alice/bob)がマッピングされる Yellowfin ユーザー。既定は管理者を流用。
+      YF_EMBED_USER: "${YF_EMBED_USER:-admin@yellowfin.com.au}"
+      # ログインセッションの署名鍵（本番では必ず変更する）
+      SESSION_SECRET: "${SESSION_SECRET:-yf-isv-sample-dev-secret}"
+    depends_on:
+      - yellowfin
+    restart: unless-stopped
